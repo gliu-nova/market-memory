@@ -62,6 +62,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 ## Testing & Reliability
 
 - Write or update tests for new/changed functionality (unit for core logic, integration for jobs/pipelines).
+- Prefer `pytest` for unit tests (`pip install -e ".[dev]"` or project equivalent).
 - Use DuckDB for testing analytics queries where possible.
 - Make jobs idempotent and resumable.
 - Add input validation and graceful error handling with retries (especially for API polling and R2/D1 operations).
@@ -72,24 +73,6 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - Update README.md or relevant docs when adding features, new CLI commands, or changing architecture.
 - Include usage examples for new CLI commands.
 - Keep architecture diagrams (text-based) up to date if present.
-
-## Git & Commit Workflow
-
-After any code change or refactor you perform:
-- Always generate a concise, high-quality conventional commit message.
-- Follow Conventional Commits format: `<type>(<scope>): <description>`
-  - Types: feat, fix, refactor, docs, chore, test, style, perf, ci, build, etc.
-- Keep the subject line under 72 characters.
-- Include a short body if the change is complex (what + why).
-- Output the commit message clearly at the end of your response, e.g.:
-
-```commit
-refactor(pipeline): migrate raw storage to tiered R2 + DuckDB architecture
-
-- Moved historical snapshots to partitioned JSONL/Parquet in R2
-- Updated D1 tables to only hold compact serving data
-- Added build_features and backtest_opportunities batch jobs
-- Preserved all existing live bot behavior
 
 ## Final Response Marker
 **Every time you have fully completed the entire user request, end your final response with exactly:**
